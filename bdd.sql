@@ -1,0 +1,27 @@
+CREATE DATABASE evalphp2025;
+USE evalphp2025;
+
+CREATE TABLE users (
+id INT AUTO_INCREMENT PRIMARY KEY,
+firstname VARCHAR(50) NOT NULL,
+lastname VARCHAR(50) NOT NULL,
+email VARCHAR(50) NOT NULL UNIQUE,
+password VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE category (
+id INT AUTO_INCREMENT PRIMARY KEY,
+name VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE book (
+id INT AUTO_INCREMENT PRIMARY KEY,
+title VARCHAR(50) NOT NULL,
+description TEXT,
+publication_date DATE,
+author VARCHAR(50),
+id_category INT NOT NULL,
+id_user INT NOT NULL,
+FOREIGN KEY (id_category) REFERENCES category(id),
+FOREIGN KEY (id_user) REFERENCES users(id)
+);
